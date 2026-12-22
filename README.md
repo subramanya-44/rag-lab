@@ -14,9 +14,9 @@ Instead of building another black-box chatbot, **RAG-Lab** implements **8 progre
 
 ## Live Demo
 
-![RAG-Lab live screen recording](demo/rag_lab_demo.gif)
+[![RAG-Lab live screen recording](demo/rag_lab_demo.gif)](https://github.com/subramanya-44/rag-lab/releases/download/v1.0.0/rag_lab_screen_recording.mp4)
 
-> Full HD live screen recording: **[demo/rag_lab_screen_recording.mp4](demo/rag_lab_screen_recording.mp4)** (real browser interaction, SSE token streaming, inline PDF preview, CLIP reverse image search, red-team prompt-injection quarantine, Files library, Benchmarks, and Knowledge Graph).
+> **[▶ Watch / Download Full HD Live Screen Recording (1280×720 MP4, 39s)](https://github.com/subramanya-44/rag-lab/releases/download/v1.0.0/rag_lab_screen_recording.mp4)** · Also in repo at [demo/rag_lab_screen_recording.mp4](demo/rag_lab_screen_recording.mp4) · Release: [v1.0.0](https://github.com/subramanya-44/rag-lab/releases/tag/v1.0.0)
 
 ## Screenshots
 
