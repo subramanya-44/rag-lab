@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-lab"
+version = "0.1.0"
+description = "Progressive 6-strategy RAG engine, benchmark suite, and inspection studio."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "qdrant-client>=1.11.0",
+    "sentence-transformers>=3.0.0",
+    "rank-bm25>=0.2.2",
+    "numpy>=1.26.0",
+    "httpx>=0.27.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+fastembed = ["fastembed>=0.3.6"]
+mcp = ["mcp>=1.2.0"]
+dev = ["pytest>=8.2.0"]
+
+[project.scripts]
+rag-lab-bench = "evals.benchmark:main"
+rag-lab-api = "rag.api:run_server"
+rag-lab-mcp = "rag.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["rag*", "evals*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

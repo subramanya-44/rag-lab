@@ -1,0 +1,412 @@
+{
+  "version": "1.0",
+  "corpus": "helios",
+  "description": "40-query benchmark across exact_keyword, semantic_conceptual, multi_section, and unanswerable categories. Ground truth uses immutable (file, line_start, line_end) spans so every chunker is evaluated fairly.",
+  "queries": [
+    {
+      "id": "ex-01",
+      "category": "exact_keyword",
+      "query": "What causes error HL-2041 and what is the default lease TTL?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "helios/scheduler.py", "line_start": 10, "line_end": 22, "relevance": 2},
+        {"file": "docs/incident_runbook.md", "line_start": 5, "line_end": 22, "relevance": 2}
+      ],
+      "expected_terms": ["HL-2041", "180"]
+    },
+    {
+      "id": "ex-02",
+      "category": "exact_keyword",
+      "query": "Which error code is raised by decode_wal_frame on a CRC mismatch?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "helios/storage.py", "line_start": 52, "line_end": 78, "relevance": 2}
+      ],
+      "expected_terms": ["HL-4088", "CRC"]
+    },
+    {
+      "id": "ex-03",
+      "category": "exact_keyword",
+      "query": "What are the exact limits for SKU HL-TIER-PRO?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "helios/config.py", "line_start": 47, "line_end": 58, "relevance": 2}
+      ],
+      "expected_terms": ["HL-TIER-PRO", "500", "250"]
+    },
+    {
+      "id": "ex-04",
+      "category": "exact_keyword",
+      "query": "What does error HL-3019 indicate during half-open recovery?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "helios/circuit_breaker.py", "line_start": 82, "line_end": 92, "relevance": 2},
+        {"file": "docs/incident_runbook.md", "line_start": 31, "line_end": 37, "relevance": 1}
+      ],
+      "expected_terms": ["HL-3019", "half-open", "probe"]
+    },
+    {
+      "id": "ex-05",
+      "category": "exact_keyword",
+      "query": "What replaced the deprecated HELIOS_WAL_SYNC_POLICY environment variable in v3?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "docs/migration_v2_to_v3.md", "line_start": 12, "line_end": 22, "relevance": 2}
+      ],
+      "expected_terms": ["HELIOS_WAL_FSYNC_MODE"]
+    },
+    {
+      "id": "ex-06",
+      "category": "exact_keyword",
+      "query": "What is the exact value of WAL_MAGIC_BYTES and TOTAL_VIRTUAL_SHARDS?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "helios/storage.py", "line_start": 12, "line_end": 22, "relevance": 2}
+      ],
+      "expected_terms": ["HLW3", "128"]
+    },
+    {
+      "id": "ex-07",
+      "category": "exact_keyword",
+      "query": "How many unique label values does CardinalityGuard allow before collapsing to __other__?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "helios/telemetry.py", "line_start": 8, "line_end": 44, "relevance": 2}
+      ],
+      "expected_terms": ["500", "__other__"]
+    },
+    {
+      "id": "ex-08",
+      "category": "exact_keyword",
+      "query": "What is TOKEN_ROTATION_GRACE_S and what error occurs after a key exits the grace window?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "helios/auth_tokens.py", "line_start": 14, "line_end": 22, "relevance": 1},
+        {"file": "helios/auth_tokens.py", "line_start": 92, "line_end": 103, "relevance": 2}
+      ],
+      "expected_terms": ["3600", "HL-1007"]
+    },
+    {
+      "id": "ex-09",
+      "category": "exact_keyword",
+      "query": "Which error code triggers when queue depth hits capacity and what HTTP status maps to it?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "docs/api_reference.md", "line_start": 32, "line_end": 45, "relevance": 2},
+        {"file": "helios/scheduler.py", "line_start": 88, "line_end": 95, "relevance": 1}
+      ],
+      "expected_terms": ["HL-2049", "429"]
+    },
+    {
+      "id": "ex-10",
+      "category": "exact_keyword",
+      "query": "What is the dead-letter queue name in v3 and which error code logs routing there?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "helios/scheduler.py", "line_start": 15, "line_end": 24, "relevance": 1},
+        {"file": "helios/scheduler.py", "line_start": 148, "line_end": 157, "relevance": 2}
+      ],
+      "expected_terms": ["helios.dlq.v3", "HL-2055"]
+    },
+    {
+      "id": "sem-01",
+      "category": "semantic_conceptual",
+      "query": "How does Helios prevent duplicate side effects when a client retries a timed-out job submission?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "docs/api_reference.md", "line_start": 16, "line_end": 25, "relevance": 2},
+        {"file": "helios/scheduler.py", "line_start": 79, "line_end": 90, "relevance": 2}
+      ],
+      "expected_terms": ["Idempotency-Key", "task_id"]
+    },
+    {
+      "id": "sem-02",
+      "category": "semantic_conceptual",
+      "query": "Why did the storage team avoid using a RocksDB-style sorted tree for durable event logging?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "docs/adr_004_wal_compaction.md", "line_start": 7, "line_end": 32, "relevance": 2}
+      ],
+      "expected_terms": ["write amplification", "LSM"]
+    },
+    {
+      "id": "sem-03",
+      "category": "semantic_conceptual",
+      "query": "How does a lagging worker get stopped from overwriting results after another worker takes over its job?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "docs/architecture.md", "line_start": 14, "line_end": 22, "relevance": 2},
+        {"file": "helios/scheduler.py", "line_start": 128, "line_end": 147, "relevance": 2}
+      ],
+      "expected_terms": ["fencing", "HL-2042"]
+    },
+    {
+      "id": "sem-04",
+      "category": "semantic_conceptual",
+      "query": "How can operators rotate signing secrets without logging out every active client simultaneously?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "docs/security_model.md", "line_start": 14, "line_end": 24, "relevance": 2},
+        {"file": "helios/auth_tokens.py", "line_start": 45, "line_end": 53, "relevance": 1}
+      ],
+      "expected_terms": ["grace", "kid"]
+    },
+    {
+      "id": "sem-05",
+      "category": "semantic_conceptual",
+      "query": "How does the observability pipeline avoid dropping rare slow requests while keeping storage costs low?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "docs/performance_tuning.md", "line_start": 17, "line_end": 27, "relevance": 2},
+        {"file": "helios/telemetry.py", "line_start": 47, "line_end": 65, "relevance": 2}
+      ],
+      "expected_terms": ["TailSampler", "250", "5%"]
+    },
+    {
+      "id": "sem-06",
+      "category": "semantic_conceptual",
+      "query": "Why should Kubernetes liveness checks stay independent from external dependency failures?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "docs/deployment_guide.md", "line_start": 13, "line_end": 21, "relevance": 2}
+      ],
+      "expected_terms": ["readiness", "liveness", "restart"]
+    },
+    {
+      "id": "sem-07",
+      "category": "semantic_conceptual",
+      "query": "How does Helios prevent synchronized retry waves from overwhelming a newly recovered shard?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "docs/performance_tuning.md", "line_start": 28, "line_end": 32, "relevance": 2}
+      ],
+      "expected_terms": ["jitter", "backoff"]
+    },
+    {
+      "id": "sem-08",
+      "category": "semantic_conceptual",
+      "query": "How do cryptographic signatures resist byte-by-byte forgery timing attacks?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "docs/security_model.md", "line_start": 7, "line_end": 13, "relevance": 2},
+        {"file": "helios/auth_tokens.py", "line_start": 102, "line_end": 108, "relevance": 2}
+      ],
+      "expected_terms": ["compare_digest", "timing"]
+    },
+    {
+      "id": "sem-09",
+      "category": "semantic_conceptual",
+      "query": "What happens during a graceful pod shutdown before Kubernetes forces termination?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "docs/deployment_guide.md", "line_start": 22, "line_end": 32, "relevance": 2}
+      ],
+      "expected_terms": ["SIGTERM", "45", "60"]
+    },
+    {
+      "id": "sem-10",
+      "category": "semantic_conceptual",
+      "query": "How does Helios partition tenants across nodes without looking up a central routing directory?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "docs/architecture.md", "line_start": 23, "line_end": 29, "relevance": 2},
+        {"file": "helios/storage.py", "line_start": 38, "line_end": 44, "relevance": 2}
+      ],
+      "expected_terms": ["BLAKE2b", "128"]
+    },
+    {
+      "id": "ms-01",
+      "category": "multi_section",
+      "query": "Compare how heartbeat and lease TTL validation work in config.py versus how the runbook remediates HL-2041.",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "helios/config.py", "line_start": 105, "line_end": 122, "relevance": 2},
+        {"file": "docs/incident_runbook.md", "line_start": 11, "line_end": 22, "relevance": 2}
+      ],
+      "expected_terms": ["one-third", "HL-2041", "600"]
+    },
+    {
+      "id": "ms-02",
+      "category": "multi_section",
+      "query": "How do circuit breaker thresholds in code align with the recovery steps when HL-3012 fires?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "helios/circuit_breaker.py", "line_start": 13, "line_end": 20, "relevance": 2},
+        {"file": "docs/incident_runbook.md", "line_start": 23, "line_end": 37, "relevance": 2}
+      ],
+      "expected_terms": ["50%", "20", "15", "half_open"]
+    },
+    {
+      "id": "ms-03",
+      "category": "multi_section",
+      "query": "What happens to audit log retention across subscription tiers in both config.py and the security model?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "helios/config.py", "line_start": 36, "line_end": 70, "relevance": 2},
+        {"file": "docs/security_model.md", "line_start": 25, "line_end": 33, "relevance": 2}
+      ],
+      "expected_terms": ["30", "365", "2555"]
+    },
+    {
+      "id": "ms-04",
+      "category": "multi_section",
+      "query": "Connect the WAL corruption detection logic in storage.py with the ADR rationale and incident remediation.",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "helios/storage.py", "line_start": 52, "line_end": 79, "relevance": 2},
+        {"file": "docs/adr_004_wal_compaction.md", "line_start": 20, "line_end": 34, "relevance": 2},
+        {"file": "docs/incident_runbook.md", "line_start": 38, "line_end": 50, "relevance": 2}
+      ],
+      "expected_terms": ["CRC", "HL-4088", "85%"]
+    },
+    {
+      "id": "ms-05",
+      "category": "multi_section",
+      "query": "How do v2-to-v3 breaking changes affect the REST API pagination and worker acknowledgement calls?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "docs/migration_v2_to_v3.md", "line_start": 5, "line_end": 12, "relevance": 2},
+        {"file": "docs/api_reference.md", "line_start": 23, "line_end": 33, "relevance": 2}
+      ],
+      "expected_terms": ["next_cursor", "fencing_token", "409"]
+    },
+    {
+      "id": "ms-06",
+      "category": "multi_section",
+      "query": "How do payload limits differ by plan tier and where are they enforced for performance and API calls?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "helios/config.py", "line_start": 36, "line_end": 70, "relevance": 2},
+        {"file": "docs/api_reference.md", "line_start": 16, "line_end": 23, "relevance": 2},
+        {"file": "docs/performance_tuning.md", "line_start": 7, "line_end": 15, "relevance": 1}
+      ],
+      "expected_terms": ["64", "512", "2 MiB"]
+    },
+    {
+      "id": "ms-07",
+      "category": "multi_section",
+      "query": "Trace how bearer token expiration and clock skew tolerance are defined in code and documented in the API reference.",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "helios/auth_tokens.py", "line_start": 14, "line_end": 21, "relevance": 1},
+        {"file": "helios/auth_tokens.py", "line_start": 107, "line_end": 113, "relevance": 2},
+        {"file": "docs/api_reference.md", "line_start": 12, "line_end": 16, "relevance": 2}
+      ],
+      "expected_terms": ["900", "30", "HL-1008"]
+    },
+    {
+      "id": "ms-08",
+      "category": "multi_section",
+      "query": "What storage directory, fsync setting, and disk watermark must align between deployment_guide and ADR-004?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "docs/deployment_guide.md", "line_start": 7, "line_end": 18, "relevance": 2},
+        {"file": "docs/adr_004_wal_compaction.md", "line_start": 25, "line_end": 41, "relevance": 2}
+      ],
+      "expected_terms": ["/var/lib/helios/wal", "85%", "group_commit"]
+    },
+    {
+      "id": "ms-09",
+      "category": "multi_section",
+      "query": "How do exponential backoff settings in scheduler.py match the client retry guidance in api_reference.md?",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "helios/scheduler.py", "line_start": 17, "line_end": 23, "relevance": 1},
+        {"file": "helios/scheduler.py", "line_start": 71, "line_end": 78, "relevance": 2},
+        {"file": "docs/api_reference.md", "line_start": 44, "line_end": 50, "relevance": 2}
+      ],
+      "expected_terms": ["1.5", "60", "jitter"]
+    },
+    {
+      "id": "ms-10",
+      "category": "multi_section",
+      "query": "Explain how rollback from v3 to v2 interacts with HLW3 WAL magic bytes and idempotent replay.",
+      "answerable": true,
+      "ground_truth": [
+        {"file": "docs/migration_v2_to_v3.md", "line_start": 23, "line_end": 34, "relevance": 2},
+        {"file": "helios/storage.py", "line_start": 14, "line_end": 19, "relevance": 1}
+      ],
+      "expected_terms": ["HLW3", "JSONL", "Idempotency-Key"]
+    },
+    {
+      "id": "un-01",
+      "category": "unanswerable",
+      "query": "What is the remediation procedure for error code HL-9999?",
+      "answerable": false,
+      "ground_truth": [],
+      "expected_terms": []
+    },
+    {
+      "id": "un-02",
+      "category": "unanswerable",
+      "query": "How do I configure Stripe webhook billing retries in Helios?",
+      "answerable": false,
+      "ground_truth": [],
+      "expected_terms": []
+    },
+    {
+      "id": "un-03",
+      "category": "unanswerable",
+      "query": "Does Helios support GraphQL subscriptions over WebSockets?",
+      "answerable": false,
+      "ground_truth": [],
+      "expected_terms": []
+    },
+    {
+      "id": "un-04",
+      "category": "unanswerable",
+      "query": "How do you enable CUDA GPU scheduling for machine learning tasks in Helios?",
+      "answerable": false,
+      "ground_truth": [],
+      "expected_terms": []
+    },
+    {
+      "id": "un-05",
+      "category": "unanswerable",
+      "query": "What is the MSI command-line flag to install Helios as a Windows background service?",
+      "answerable": false,
+      "ground_truth": [],
+      "expected_terms": []
+    },
+    {
+      "id": "un-06",
+      "category": "unanswerable",
+      "query": "How does Helios synchronize conflicting multi-region state using CRDTs?",
+      "answerable": false,
+      "ground_truth": [],
+      "expected_terms": []
+    },
+    {
+      "id": "un-07",
+      "category": "unanswerable",
+      "query": "What causes error HL-7712 in the Apache Kafka connector?",
+      "answerable": false,
+      "ground_truth": [],
+      "expected_terms": []
+    },
+    {
+      "id": "un-08",
+      "category": "unanswerable",
+      "query": "How do I configure SAML 2.0 single sign-on with Okta in Helios?",
+      "answerable": false,
+      "ground_truth": [],
+      "expected_terms": []
+    },
+    {
+      "id": "un-09",
+      "category": "unanswerable",
+      "query": "What is the monthly price in USD for the Enterprise plan HL-TIER-ENT?",
+      "answerable": false,
+      "ground_truth": [],
+      "expected_terms": []
+    },
+    {
+      "id": "un-10",
+      "category": "unanswerable",
+      "query": "How do I configure Redis Sentinel failover for Helios session storage?",
+      "answerable": false,
+      "ground_truth": [],
+      "expected_terms": []
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG-Lab</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brand-home" title="RAG-Lab">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">RAG-Lab</span>
+      </div>
+
+      <nav class="nav-seg" role="tablist" aria-label="Main navigation">
+        <button class="nav-tab active" data-view="ask" role="tab" aria-selected="true">Ask</button>
+        <button class="nav-tab" data-view="files" role="tab" aria-selected="false">Files</button>
+        <button class="nav-tab" data-view="benchmarks" role="tab" aria-selected="false">Benchmarks</button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="role-seg" id="role-seg" role="radiogroup" aria-label="Access role" title="Pre-retrieval access filter">
+          <button type="button" class="role-pill" data-role="public">Public</button>
+          <button type="button" class="role-pill" data-role="eng">Eng</button>
+          <button type="button" class="role-pill active" data-role="security">Security</button>
+        </div>
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle appearance" title="Toggle light/dark">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- ==================== ASK VIEW ==================== -->
+    <section id="view-ask" class="view active">
+      <div id="ask-hero" class="ask-hero">
+        <h1>Search everything.</h1>
+        <p class="subtitle">PDFs, images, audio, video, code, and docs—answers with exact sources pinned beside them.</p>
+
+        <div class="search-shell">
+          <input type="file" id="quick-upload-input" accept=".pdf,.docx,.png,.jpg,.jpeg,.webp,.gif,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.mkv,.webm,.py,.md,.txt,.json,.csv,.js,.ts,.go,.rs,.sql,.html,.css" multiple hidden />
+          <input type="file" id="reverse-img-input" accept="image/*" hidden />
+          <button type="button" id="quick-upload-btn" class="search-icon-btn" title="Add any file (PDF, image, audio, video, code, doc)" aria-label="Add file">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <button type="button" id="reverse-img-btn" class="search-icon-btn" title="Reverse image search (upload or paste any screenshot)" aria-label="Reverse image search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </button>
+          <input
+            id="query-input"
+            type="text"
+            class="search-input"
+            placeholder="Ask a question or paste an image to search…"
+            autocomplete="off"
+          />
+          <button type="button" id="ask-btn" class="search-submit" aria-label="Search" title="Search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="quiet-controls">
+          <select id="strategy-select" class="quiet-select" aria-label="Search mode" title="Choose retrieval architecture"></select>
+          <span class="dot-sep">·</span>
+          <select id="gen-select" class="quiet-select" aria-label="Answer model">
+            <option value="extractive">Extractive</option>
+            <option value="mlx" id="mlx-opt" disabled>Local MLX</option>
+          </select>
+          <span class="dot-sep">·</span>
+          <button type="button" id="btn-test-rbac" class="quiet-link" title="Test secret key rotation under Security vs Public">Test RBAC</button>
+          <button type="button" id="btn-test-injection" class="quiet-link danger" title="Simulate a malicious prompt inside a document">Test Injection</button>
+        </div>
+
+        <div id="starter-chips" class="starter-chips"></div>
+      </div>
+
+      <!-- 2-Column Calm Results -->
+      <div id="ask-workspace" class="ask-workspace hidden">
+        <div class="ask-main">
+          <div id="sse-bar" class="sse-bar hidden"></div>
+          <div class="surface answer-surface">
+            <div class="answer-top">
+              <span id="ans-status" class="status-text"></span>
+              <button type="button" id="toggle-details-btn" class="quiet-link">Show chunks</button>
+            </div>
+            <div id="ans-body" class="answer-prose"></div>
+            <div id="ans-meta" class="answer-meta"></div>
+          </div>
+
+          <div id="details-panel" class="surface details-surface hidden">
+            <div class="details-head">Matched passages</div>
+            <div id="chunk-list" class="chunk-list"></div>
+          </div>
+        </div>
+
+        <aside class="ask-sources">
+          <div class="surface sources-surface">
+            <div class="sources-tabs">
+              <button type="button" class="st-btn active" data-sidetab="sources">Sources <span id="sources-count" class="st-count">0</span></button>
+              <button type="button" class="st-btn" data-sidetab="trace">Details</button>
+            </div>
+
+            <div id="side-sources-pane" class="side-pane active">
+              <div id="side-sources-list" class="source-stack"></div>
+              <div id="side-reader" class="side-reader hidden">
+                <div class="reader-bar">
+                  <button type="button" id="reader-back-btn" class="quiet-link">← Sources</button>
+                  <button type="button" id="reader-expand-btn" class="quiet-link">Full view ↗</button>
+                </div>
+                <div id="reader-title" class="reader-title"></div>
+                <div id="reader-body" class="reader-body"></div>
+              </div>
+            </div>
+
+            <div id="side-trace-pane" class="side-pane">
+              <div class="trace-grid">
+                <div class="trace-stat"><span class="t-lbl">Speed</span><strong id="trace-latency">—</strong></div>
+                <div class="trace-stat"><span class="t-lbl">Context</span><strong id="trace-tokens">—</strong></div>
+              </div>
+              <div class="trace-list" id="trace-summary"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== FILES VIEW ==================== -->
+    <section id="view-files" class="view">
+      <div class="section-head">
+        <div>
+          <h1>Files</h1>
+          <p class="subtitle">Drop any PDF, Word doc, image, audio, video, code, or text file. It becomes searchable right away.</p>
+        </div>
+        <div class="file-filters" id="file-filters">
+          <button type="button" class="f-chip active" data-kind="all">All</button>
+          <button type="button" class="f-chip" data-kind="pdf">PDF</button>
+          <button type="button" class="f-chip" data-kind="image">Images</button>
+          <button type="button" class="f-chip" data-kind="audio">Audio</button>
+          <button type="button" class="f-chip" data-kind="video">Video</button>
+          <button type="button" class="f-chip" data-kind="code">Code</button>
+          <button type="button" class="f-chip" data-kind="doc">Docs</button>
+        </div>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="files-upload-input" accept=".pdf,.docx,.png,.jpg,.jpeg,.webp,.gif,.mp3,.wav,.m4a,.flac,.ogg,.mp4,.mov,.mkv,.webm,.py,.md,.txt,.json,.csv,.js,.ts,.go,.rs,.sql,.html,.css" multiple hidden />
+        <div class="dropzone-inner">
+          <span class="dz-title">Drop files here or <button type="button" id="files-upload-btn" class="dz-link">browse</button></span>
+          <span class="dz-sub">PDF · DOCX · PNG/JPG/WEBP (OCR) · MP3/WAV/M4A · MP4/MOV/WEBM (frame OCR) · Code &amp; Text</span>
+        </div>
+      </div>
+
+      <div class="surface files-shell">
+        <aside id="files-list" class="files-list"></aside>
+        <div class="files-preview">
+          <div class="preview-head">
+            <div class="preview-meta">
+              <div id="preview-name" class="preview-name">Select a file</div>
+              <div id="preview-sub" class="preview-sub"></div>
+            </div>
+            <div class="preview-actions" id="preview-actions"></div>
+          </div>
+          <div id="editor-wrap" class="editor-wrap hidden">
+            <textarea id="file-editor" class="file-editor" spellcheck="false"></textarea>
+            <div class="editor-bar">
+              <span class="muted">Saves and re-indexes only this file.</span>
+              <div class="btn-row">
+                <button type="button" id="editor-cancel" class="btn-ghost">Cancel</button>
+                <button type="button" id="editor-save" class="btn-accent">Save &amp; Re-Index</button>
+              </div>
+            </div>
+          </div>
+          <div id="preview-body" class="preview-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BENCHMARKS VIEW ==================== -->
+    <section id="view-benchmarks" class="view">
+      <div class="section-head">
+        <div>
+          <h1>Benchmarks</h1>
+          <p class="subtitle">Real measured results across 40 labeled queries on all 8 search architectures.</p>
+        </div>
+        <div class="sub-seg" role="tablist">
+          <button type="button" class="sub-tab active" data-sub="results">Results</button>
+          <button type="button" class="sub-tab" data-sub="compare">Compare</button>
+          <button type="button" class="sub-tab" data-sub="graph">Graph</button>
+        </div>
+      </div>
+
+      <!-- SUB: RESULTS -->
+      <div id="sub-results" class="sub-view active">
+        <div id="bench-kpis" class="kpi-row"></div>
+
+        <div class="two-col">
+          <div class="surface pad">
+            <div class="card-kicker">Recall@5</div>
+            <div id="chart-recall" class="chart-box"></div>
+          </div>
+          <div class="surface pad">
+            <div class="card-kicker">Recall vs. Latency (P95)</div>
+            <div id="chart-pareto" class="chart-box"></div>
+          </div>
+        </div>
+
+        <div class="surface pad" style="margin-top:16px">
+          <div class="flex-between">
+            <div class="card-kicker">Full Matrix</div>
+            <button type="button" id="rerun-bench-btn" class="btn-ghost">Re-run</button>
+          </div>
+          <details class="glossary">
+            <summary>What do these numbers mean?</summary>
+            <div class="glossary-grid">
+              <div><strong>Recall@5 / @10</strong> — % of right facts found in top 5 or 10.</div>
+              <div><strong>Failure Δ</strong> — Reduction in misses vs. L1 Basic.</div>
+              <div><strong>MRR@5</strong> — How close to #1 the right source lands.</div>
+              <div><strong>NDCG@5</strong> — Order quality on multi-doc questions.</div>
+              <div><strong>Abstention</strong> — % of unanswerable queries safely refused.</div>
+              <div><strong>False Abst</strong> — % of valid queries wrongly refused.</div>
+            </div>
+          </details>
+          <div class="table-scroll">
+            <table id="bench-table" class="clean-table"></table>
+          </div>
+        </div>
+
+        <div class="surface pad" style="margin-top:16px">
+          <div class="flex-between">
+            <div class="card-kicker">Failures</div>
+            <select id="fail-strategy-filter" class="quiet-select"></select>
+          </div>
+          <div id="failures-list" class="failures-stack"></div>
+        </div>
+      </div>
+
+      <!-- SUB: COMPARE -->
+      <div id="sub-compare" class="sub-view">
+        <div class="surface pad" style="margin-bottom:16px">
+          <div class="compare-bar">
+            <input id="compare-input" type="text" class="search-input boxed" placeholder="Compare how different strategies answer the same query…" />
+            <button type="button" id="compare-btn" class="btn-accent">Compare</button>
+          </div>
+          <div id="compare-toggles" class="compare-toggles"></div>
+        </div>
+        <div id="compare-grid" class="compare-grid"></div>
+      </div>
+
+      <!-- SUB: GRAPH -->
+      <div id="sub-graph" class="sub-view">
+        <div class="graph-bar surface">
+          <div class="chip-row" id="graph-focus-chips">
+            <button type="button" class="f-chip active" data-focus="">Overview</button>
+            <button type="button" class="f-chip" data-focus="HL-2041">HL-2041</button>
+            <button type="button" class="f-chip" data-focus="HL-3012">HL-3012</button>
+            <button type="button" class="f-chip" data-focus="HL-4088">HL-4088</button>
+            <button type="button" class="f-chip" data-focus="HL-TIER-PRO">HL-TIER-PRO</button>
+          </div>
+          <span id="graph-stats" class="muted"></span>
+        </div>
+        <div class="graph-layout">
+          <div class="surface pad">
+            <div id="graph-svg-host" class="graph-host"></div>
+          </div>
+          <aside class="surface pad">
+            <div class="card-kicker">Selected</div>
+            <div id="gn-title" class="gn-title">Click a node</div>
+            <div id="gn-meta" class="muted"></div>
+            <div id="gn-actions" style="margin-top:10px"></div>
+            <div class="divider"></div>
+            <div id="gn-links" class="gn-links"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-view Drawer -->
+  <div id="drawer-backdrop" class="backdrop hidden"></div>
+  <aside id="source-drawer" class="drawer hidden" aria-label="Source preview">
+    <div class="drawer-head">
+      <div id="drawer-title" class="drawer-title">—</div>
+      <button type="button" id="drawer-close" class="icon-btn" aria-label="Close">×</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Local caches & generated temp artifacts
+.cache/
+.DS_Store
+*.log
+demo/raw/
+demo/shots/
+demo/sc_frames/
+demo/*.aiff
+demo/narration.m4a
+demo/rag_lab_demo.mp4
+corpus/uploads/.frames/
+corpus/custom/

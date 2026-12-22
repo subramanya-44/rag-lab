@@ -1,0 +1,99 @@
+{
+  "generated_at": "2026-12-21T11:21:51.314460+00:00",
+  "embedder_model": "BAAI/bge-small-en-v1.5",
+  "generator_backend": "extractive",
+  "total_queries": 40,
+  "strategies": [
+    {
+      "strategy": "naive",
+      "level": "L1",
+      "short_name": "Naive Dense",
+      "recall_at_5": 0.7389,
+      "recall_at_10": 0.8667,
+      "mrr_at_5": 0.7372,
+      "ndcg_at_5": 0.6585,
+      "abstention_accuracy": 0.0,
+      "false_abstention_rate": 0.0,
+      "p95_latency_ms": 54.8,
+      "avg_context_tokens": 693.0
+    },
+    {
+      "strategy": "structured_parent_child",
+      "level": "L2",
+      "short_name": "Parent-Child",
+      "recall_at_5": 0.8,
+      "recall_at_10": 0.8889,
+      "mrr_at_5": 0.7383,
+      "ndcg_at_5": 0.6945,
+      "abstention_accuracy": 0.0,
+      "false_abstention_rate": 0.0,
+      "p95_latency_ms": 15.8,
+      "avg_context_tokens": 912.0
+    },
+    {
+      "strategy": "hybrid_rrf",
+      "level": "L3",
+      "short_name": "Hybrid RRF",
+      "recall_at_5": 0.8278,
+      "recall_at_10": 0.9,
+      "mrr_at_5": 0.8333,
+      "ndcg_at_5": 0.7647,
+      "abstention_accuracy": 0.0,
+      "false_abstention_rate": 0.0,
+      "p95_latency_ms": 17.2,
+      "avg_context_tokens": 823.0
+    },
+    {
+      "strategy": "contextual_hybrid",
+      "level": "L4",
+      "short_name": "Contextual",
+      "recall_at_5": 0.8889,
+      "recall_at_10": 0.9167,
+      "mrr_at_5": 0.8539,
+      "ndcg_at_5": 0.806,
+      "abstention_accuracy": 0.0,
+      "false_abstention_rate": 0.0,
+      "p95_latency_ms": 17.3,
+      "avg_context_tokens": 1224.0
+    },
+    {
+      "strategy": "hybrid_rerank",
+      "level": "L5",
+      "short_name": "Hybrid Rerank",
+      "recall_at_5": 0.8556,
+      "recall_at_10": 0.9167,
+      "mrr_at_5": 0.8389,
+      "ndcg_at_5": 0.7762,
+      "abstention_accuracy": 0.0,
+      "false_abstention_rate": 0.0,
+      "p95_latency_ms": 354.2,
+      "avg_context_tokens": 1195.0
+    },
+    {
+      "strategy": "adaptive_crag",
+      "level": "L6",
+      "short_name": "Adaptive CRAG",
+      "recall_at_5": 0.8278,
+      "recall_at_10": 0.9333,
+      "mrr_at_5": 0.8483,
+      "ndcg_at_5": 0.7768,
+      "abstention_accuracy": 1.0,
+      "false_abstention_rate": 0.0,
+      "p95_latency_ms": 647.2,
+      "avg_context_tokens": 875.0
+    },
+    {
+      "strategy": "pareto_crag",
+      "level": "L7",
+      "short_name": "Pareto CRAG",
+      "recall_at_5": 0.8444,
+      "recall_at_10": 0.9333,
+      "mrr_at_5": 0.8567,
+      "ndcg_at_5": 0.7849,
+      "abstention_accuracy": 1.0,
+      "false_abstention_rate": 0.0,
+      "p95_latency_ms": 57.8,
+      "avg_context_tokens": 891.0
+    }
+  ]
+}
