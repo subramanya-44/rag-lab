@@ -18,6 +18,20 @@ Instead of building another black-box chatbot, **RAG-Lab** implements **8 progre
 
 > Full HD live screen recording: **[demo/rag_lab_screen_recording.mp4](demo/rag_lab_screen_recording.mp4)** (real browser interaction, SSE token streaming, inline PDF preview, CLIP reverse image search, red-team prompt-injection quarantine, Files library, Benchmarks, and Knowledge Graph).
 
+## Screenshots
+
+| Ask + Live Sources & Visual Matches | CLIP Reverse Image Search (Images + Video Frames) |
+| :---: | :---: |
+| ![Ask view with live citations and visual matches](docs/screenshots/ask_multimodal.png) | ![CLIP reverse image search](docs/screenshots/reverse_image_search.png) |
+
+| Prompt-Injection Red-Team Quarantine | Multimodal Files Library (PDF · Image · Audio · Video) |
+| :---: | :---: |
+| ![Red-team injection blocked](docs/screenshots/redteam_injection.png) | ![Files library preview](docs/screenshots/files_library.png) |
+
+| Measured L1–L8 Benchmarks | Interactive Knowledge Graph |
+| :---: | :---: |
+| ![Measured L1-L8 benchmarks](docs/screenshots/benchmarks.png) | ![Interactive Knowledge Graph](docs/screenshots/knowledge_graph.png) |
+
 ---
 
 ## Measured Benchmark Results (`L1–L8`)
